@@ -76,8 +76,12 @@ def _effective(args: argparse.Namespace, key: str):
 def _parse_now(text):
     if not text:
         return None
+    cleaned = text.strip()
+    # Python 3.10's fromisoformat does not accept the 'Z' suffix
+    if cleaned.endswith(("Z", "z")):
+        cleaned = cleaned[:-1] + "+00:00"
     try:
-        value = _dt.datetime.fromisoformat(text)
+        value = _dt.datetime.fromisoformat(cleaned)
     except ValueError:
         raise ValueError("--now expects an ISO timestamp, got %r" % text)
     if value.tzinfo is None:

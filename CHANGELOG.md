@@ -41,3 +41,5 @@ follows Keep a Changelog and the project uses semantic versioning.
   omit those links, which broke resolution on CI.
 - Markdown report escaping: hostile expressions cannot break out of
   code spans or table cells; multi-job reports now include job names.
+- `--now` accepts Z-suffixed ISO timestamps on Python 3.10 as well
+  (`fromisoformat` gained 'Z' support only in 3.11).
