@@ -1,0 +1,4 @@
+# Runtime dependencies: NONE. cronscope is pure Python standard library.
+# Python >= 3.10 (zoneinfo; on Windows install tzdata via pip if needed).
+# Development only:
+pytest>=7.0
