@@ -1,0 +1,28 @@
+# Orion Analytics nightly ops (fictional demo fleet)
+timezone: Asia/Calcutta
+horizon_days: 366
+jobs:
+  - name: etl-nightly
+    expr: "30 2 * * *"
+    tz: Europe/Berlin
+  - name: monthly-invoices
+    expr: "0 9 31 * *"
+    tz: Asia/Calcutta
+  - name: quartz-refresh
+    expr: "0 0 0/12 * * ?"
+    tz: Asia/Calcutta
+  - name: morning-digest
+    expr: "0 9 * * *"
+    tz: Asia/Calcutta
+  - name: friday-13th
+    expr: "0 9 13 * 5"
+    tz: Asia/Calcutta
+  - name: weekday-digest
+    expr: "0 9 * * 1-5"
+    tz: Asia/Calcutta
+  - name: leap-task
+    expr: "0 3 29 2 *"
+    tz: Asia/Calcutta
+  - name: minute-cleanup
+    expr: "* * * * *"
+    tz: Asia/Calcutta
