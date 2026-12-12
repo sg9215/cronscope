@@ -172,3 +172,25 @@ def test_report_injection_resists_markdown():
     assert md
     # displayed as evidence text only (the string appears verbatim)
     assert "MON]" in md
+
+
+def test_legacy_timezone_aliases_resolve():
+    from cronscope.audit import resolve_tz
+    tz, name = resolve_tz("Asia/Calcutta")
+    probe = _dt.datetime(2026, 1, 15, 12, 0, tzinfo=tz)
+    assert probe.utcoffset() == _dt.timedelta(hours=5, minutes=30)
+    assert name == "Asia/Calcutta"      # caller's spelling preserved
+
+
+def test_legacy_alias_case_insensitive():
+    from cronscope.audit import resolve_tz
+    tz, _ = resolve_tz("EUROPE/Kiev")
+    probe = _dt.datetime(2026, 1, 15, 12, 0, tzinfo=tz)
+    assert probe.utcoffset() == _dt.timedelta(hours=2)   # EET winter
+
+
+def test_canonical_names_still_resolve():
+    from cronscope.audit import resolve_tz
+    tz, _ = resolve_tz("Asia/Kolkata")
+    probe = _dt.datetime(2026, 1, 15, 12, 0, tzinfo=tz)
+    assert probe.utcoffset() == _dt.timedelta(hours=5, minutes=30)

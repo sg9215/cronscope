@@ -17,7 +17,7 @@ count in a report is computed by the tested engine, never guessed.
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-success)](cronscope)
-[![Tests](https://img.shields.io/badge/tests-186-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-189-brightgreen)](tests/)
 
 ## Why it is different
 
@@ -55,7 +55,7 @@ the schedule will actually unfold on a machine in a named timezone:
 | `explain "EXPR"` | One-paragraph human translation + detected dialect |
 | `check FILE` | Multi-job schedule file: overlaps (S10), mixed timezones (S11), per-job verdicts |
 | `demo` | Offline demo: a fictional 8-job fleet with planted problems |
-| `selfcheck` | 15 engine invariants, all offline |
+| `selfcheck` | 16 engine invariants, all offline |
 | `doctor` | Version, Python, timezone database health |
 
 Global flags (`--tz`, `--dialect`, `--now`, `--next`, `--horizon-days`,
@@ -67,7 +67,7 @@ Global flags (`--tz`, `--dialect`, `--now`, `--next`, `--horizon-days`,
 git clone https://github.com/sg9215/cronscope
 cd cronscope
 python3 scripts/cronscope.py doctor      # tz database + version
-python3 scripts/cronscope.py selfcheck   # 15 invariants, all offline
+python3 scripts/cronscope.py selfcheck   # 16 invariants, all offline
 ```
 
 No runtime dependencies - Python 3.10+ standard library only

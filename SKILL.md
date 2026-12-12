@@ -36,7 +36,7 @@ and emits an evidence-backed audit with finding codes and a verdict.
 ```
 # zero runtime dependencies - pure Python 3.10+ standard library
 python3 scripts/cronscope.py doctor      # tz database + version check
-python3 scripts/cronscope.py selfcheck   # 15 engine invariants
+python3 scripts/cronscope.py selfcheck   # 16 engine invariants
 ```
 
 Optional: `pip install pytest` only for the test suite (development).
@@ -54,7 +54,7 @@ installing on PATH). Global flags `--tz --dialect --now --next
 | `explain "EXPR"` | One-paragraph human translation + detected dialect |
 | `check FILE` | Audit a multi-job YAML schedule file; adds cross-job findings S10 (overlap/duplicate) and S11 (mixed timezones) |
 | `demo` | Offline demo on a fictional 8-job fleet with planted problems |
-| `selfcheck` | 15 engine invariants, all offline |
+| `selfcheck` | 16 engine invariants, all offline |
 | `doctor` | Version, Python, tz database health |
 
 Flags that matter:

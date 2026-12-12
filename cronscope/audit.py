@@ -94,8 +94,15 @@ def verdict_of(findings: List[Finding], ok: bool) -> str:
 
 
 def resolve_tz(tz_name: Optional[str]):
-    """Resolve an IANA timezone name safely (no filesystem traversal)."""
+    """Resolve an IANA timezone name safely (no filesystem traversal).
+
+    Legacy tz names from the 'backward' file (e.g. Asia/Calcutta) are
+    mapped to their canonical names via a built-in alias table, because
+    slim tzdata installations (including GitHub runners) omit them.
+    The caller's original spelling is preserved for reporting.
+    """
     import zoneinfo
+    from .dialect import canonical_zone_name
     if tz_name in (None, "", "UTC"):
         return _dt.timezone.utc, (tz_name or "UTC")
     if not isinstance(tz_name, str) or len(tz_name) > 64:
@@ -103,7 +110,7 @@ def resolve_tz(tz_name: Optional[str]):
     if tz_name.startswith("/") or ".." in tz_name:
         raise ValueError("invalid timezone name: %r" % (tz_name,))
     try:
-        tz = zoneinfo.ZoneInfo(tz_name)
+        tz = zoneinfo.ZoneInfo(canonical_zone_name(tz_name))
     except Exception as err:  # ZoneInfoNotFoundError is a KeyError subclass
         raise ValueError("unknown timezone: %r" % (tz_name,)) from err
     return tz, tz_name

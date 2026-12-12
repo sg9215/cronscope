@@ -85,6 +85,12 @@ def run_selfcheck() -> int:
     except Exception:  # noqa: BLE001 - ZoneInfoNotFoundError subclasses KeyError
         _check(results, True, "unknown tz rejected")
 
+    # 6b. legacy tz aliases resolve (slim tzdata omits backward links)
+    tz_a, _ = resolve_tz("Asia/Calcutta")
+    probe = _dt.datetime(2026, 1, 15, 12, 0, tzinfo=tz_a)
+    _check(results, probe.utcoffset() == _dt.timedelta(hours=5, minutes=30),
+           "legacy tz alias Asia/Calcutta resolves to +05:30")
+
     # 7. no network imports in the engine (selfcheck.py excluded: it
     # contains the banned-token literals themselves)
     engine_dir = os.path.dirname(os.path.abspath(__file__))

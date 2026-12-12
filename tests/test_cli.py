@@ -153,7 +153,7 @@ def test_demo_unsafe_out_exit_three(capsys, tmp_path):
 
 def test_selfcheck_command(capsys):
     assert main(["selfcheck"]) == 0
-    assert "15/15 PASS" in capsys.readouterr().out
+    assert "16/16 PASS" in capsys.readouterr().out
 
 
 def test_doctor_command(capsys):

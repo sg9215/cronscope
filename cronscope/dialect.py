@@ -77,6 +77,73 @@ def field_spec(dialect: str, name: str) -> tuple:
     return table[name]
 
 
+# Legacy IANA zone names (the tz database 'backward' file) that slim
+# tzdata installations omit - GitHub runners ship one. Keys are lowercase
+# spellings; values are the canonical names zoneinfo can always find.
+TZ_ALIASES = {
+    "asia/calcutta": "Asia/Kolkata",
+    "asia/dacca": "Asia/Dhaka",
+    "asia/istanbul": "Europe/Istanbul",
+    "asia/katmandu": "Asia/Kathmandu",
+    "asia/macao": "Asia/Macau",          # inverse link
+    "asia/rangoon": "Asia/Yangon",
+    "asia/saigon": "Asia/Ho_Chi_Minh",
+    "asia/tel_aviv": "Asia/Jerusalem",
+    "asia/thimbu": "Asia/Thimphu",
+    "asia/ulan_bator": "Asia/Ulaanbaatar",
+    "asia/ujung_pandang": "Asia/Makassar",
+    "atlantic/faeroe": "Atlantic/Faroe",
+    "america/buenos_aires": "America/Argentina/Buenos_Aires",
+    "america/catamarca": "America/Argentina/Catamarca",
+    "america/cordoba": "America/Argentina/Cordoba",
+    "america/godthab": "America/Nuuk",
+    "america/indianapolis": "America/Indiana/Indianapolis",
+    "america/fort_wayne": "America/Indiana/Indianapolis",
+    "america/knox_in": "America/Indiana/Knox",
+    "america/louisville": "America/Kentucky/Louisville",
+    "america/montreal": "America/Toronto",
+    "america/porto_acre": "America/Rio_Branco",
+    "america/santa_isabel": "America/Tijuana",
+    "america/ensenada": "America/Tijuana",
+    "america/shiprock": "America/Denver",
+    "australia/act": "Australia/Sydney",
+    "australia/canberra": "Australia/Sydney",
+    "australia/nsw": "Australia/Sydney",
+    "australia/north": "Australia/Darwin",
+    "australia/queensland": "Australia/Brisbane",
+    "australia/south": "Australia/Adelaide",
+    "australia/tasmania": "Australia/Hobart",
+    "australia/victoria": "Australia/Melbourne",
+    "australia/west": "Australia/Perth",
+    "australia/yancowinna": "Australia/Broken_Hill",
+    "europe/kiev": "Europe/Kyiv",
+    "europe/uzhgorod": "Europe/Uzhhorod",
+    "europe/zaporozhye": "Europe/Zaporizhzhia",
+    "gb": "Europe/London",
+    "gb-eire": "Europe/Dublin",
+    "eire": "Europe/Dublin",
+    "us/eastern": "America/New_York",
+    "us/central": "America/Chicago",
+    "us/mountain": "America/Denver",
+    "us/pacific": "America/Los_Angeles",
+    "us/alaska": "America/Anchorage",
+    "us/arizona": "America/Phoenix",
+    "us/hawaii": "Pacific/Honolulu",
+    "us/east-indiana": "America/Indiana/Indianapolis",
+    "us/samoa": "Pacific/Pago_Pago",
+    "pacific/johnston": "Pacific/Honolulu",
+    "pacific/ponape": "Pacific/Pohnpei",
+    "pacific/samoa": "Pacific/Pago_Pago",
+    "pacific/truk": "Pacific/Chuuk",
+}
+
+
+def canonical_zone_name(name: str) -> str:
+    """Map a legacy zone spelling to its canonical IANA name
+    (case-insensitive); unknown names pass through unchanged."""
+    return TZ_ALIASES.get(name.strip().lower(), name)
+
+
 def dow_name_map(dialect: str) -> dict:
     return DOW_NAMES_POSIX if dialect == POSIX else DOW_NAMES_QUARTZ
 
